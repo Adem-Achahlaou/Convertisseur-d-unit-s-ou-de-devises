@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertisseur d'unités — TP Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="converter-app">
+    <header class="app-header">
+      <h1>Convertisseur d'unités</h1>
+      <p class="subtitle">Longueur, masse et température — conversion instantanée</p>
+    </header>
+
+    <section class="card" aria-label="Outil de conversion">
+      <div class="field">
+        <label for="category">Catégorie</label>
+        <select id="category" name="category">
+          <option value="length">Longueur</option>
+          <option value="mass">Masse</option>
+          <option value="temperature">Température</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="value-input">Valeur à convertir</label>
+        <input
+          type="text"
+          id="value-input"
+          name="value"
+          inputmode="decimal"
+          placeholder="Ex. : 12.5 ou 100"
+          autocomplete="off"
+        >
+        <small id="error-text" class="error-text" role="alert" aria-live="polite"></small>
+      </div>
+
+      <div class="units-row">
+        <div class="field">
+          <label for="from-unit">Unité de départ</label>
+          <select id="from-unit" name="from-unit"></select>
+        </div>
+
+        <button
+          type="button"
+          id="swap-btn"
+          class="swap-btn"
+          title="Inverser les unités"
+          aria-label="Inverser les deux unités"
+        >
+          ⇄
+        </button>
+
+        <div class="field">
+          <label for="to-unit">Unité d'arrivée</label>
+          <select id="to-unit" name="to-unit"></select>
+        </div>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <span class="result-label">Résultat</span>
+        <output id="result-output" class="result-value">—</output>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
